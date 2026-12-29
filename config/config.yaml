@@ -1,0 +1,44 @@
+project:
+  name: IAM-Lifecycle-Monitor
+  environment: production
+
+aws:
+  region: ap-southeast-2
+  s3_bucket: amogh-iam-security-reports-2027
+  dynamodb_table: IAMKeyLifecycleHistory
+  sns_topic_arn: arn:aws:sns:ap-southeast-2:711699152592:IAM-Lifecycle-Security-Alerts
+
+rotation_policy:
+  warning_days: 60
+  critical_days: 75
+  overdue_days: 90
+
+unused_key_policy:
+  never_used_risk: HIGH
+  unused_after_days: 45
+
+escalation:
+  enabled: true
+  escalation_after_days: 3
+
+ownership:
+  required_tags:
+    - Owner
+    - Environment
+    - Application
+    - Department
+
+notification:
+  enabled: true
+  duplicate_prevention: true
+
+reporting:
+  formats:
+    - csv
+    - json
+  s3_upload: true
+
+security:
+  automatic_deactivation: false
+  automatic_deletion: false
+  automatic_rotation: false
